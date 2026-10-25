@@ -1,0 +1,102 @@
+.page {
+  padding-block: clamp(2rem, 5vw, 3rem) var(--section);
+  min-height: 100svh;
+}
+.view {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: minmax(0, 405px) minmax(0, 1fr);
+  gap: clamp(2rem, 4vw, 3rem);
+  align-items: start;
+}
+
+.cover {
+  position: sticky;
+  top: 32px;
+  aspect-ratio: 1;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #1d1d1f;
+}
+
+/* Opening a pack: the cover loads like a tape, top to bottom. */
+.tape { position: absolute; inset: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  :global(html.js) .tape {
+    animation: tape-in 900ms var(--ease-in-out) both;
+  }
+}
+@keyframes tape-in {
+  from { clip-path: inset(0 0 100% 0); transform: scale(1.04); }
+  to { clip-path: inset(0); transform: none; }
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+}
+.title {
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 1.875rem);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+.meta { color: var(--muted); margin-top: 4px; }
+
+.controls { display: flex; align-items: center; gap: 14px; flex: none; }
+.shuffle {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  border-radius: 50%;
+  transition: color var(--t-hover) ease;
+}
+.play {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: var(--ink);
+  color: #fff;
+  transition: transform var(--t-press) var(--ease-out), background-color var(--t-hover) ease;
+}
+.play:active { transform: scale(0.94); }
+.shuffle:disabled,
+.play:disabled { opacity: 0.35; cursor: default; }
+@media (hover: hover) and (pointer: fine) {
+  .shuffle:not(:disabled):hover { color: var(--ink); }
+  .play:not(:disabled):hover { background: var(--accent); }
+}
+
+.emptyNote { margin-top: 28px; color: var(--muted); }
+.list { list-style: none; padding: 0; margin: 28px 0 0; }
+.row {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  padding: 14px 12px;
+  border-radius: 12px;
+  text-align: left;
+  transition: background-color var(--t-hover) ease;
+}
+.row:disabled { cursor: default; }
+@media (hover: hover) and (pointer: fine) {
+  .row:not(:disabled):hover { background: var(--surface); }
+}
+.num { color: var(--muted); text-align: center; font-variant-numeric: tabular-nums; }
+.text { display: grid; min-width: 0; }
+.name { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.row[data-current] .name,
+.row[data-current] .num { color: var(--accent-text); }
+.date { color: var(--muted); font-size: var(--step-small); }
+
+@media (max-width: 734px) {
+  .view { grid-template-columns: 1fr; }
+  .cover { position: relative; top: 0; max-width: 420px; width: 100%; margin-inline: auto; }
+}

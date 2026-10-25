@@ -1,0 +1,30 @@
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 360px));
+  gap: clamp(1.5rem, 4vw, 3rem);
+  width: 100%;
+  justify-content: center;
+}
+@media (max-width: 734px) {
+  .cards { grid-template-columns: minmax(0, 360px); }
+}
+
+.cards[data-choosing] { pointer-events: none; }
+
+/* The card that was not chosen switches off like a CRT screen. */
+.cards .item[data-state="off"] {
+  animation: crt-off 460ms var(--ease-in-out) forwards;
+}
+/* The chosen card stays where it is until it dissolves. */
+.cards .item[data-state="chosen"] { animation: none; }
+/* Once the chosen card has dissolved, the original is hidden. */
+.cards[data-shattered] .item[data-state="chosen"] [data-frame] { visibility: hidden; }
+.cards[data-dissolving] .item[data-state="chosen"] [data-caption] { opacity: 0; }
+/* The caption fades while the card dissolves. */
+.cards .item[data-state="chosen"] [data-caption] { transition: opacity 400ms ease; }
+
+@keyframes crt-off {
+  0% { transform: none; opacity: 1; filter: none; }
+  55% { transform: scale(1, 0.02); opacity: 1; filter: brightness(1.8) contrast(1.4); }
+  100% { transform: scale(0, 0.02); opacity: 0; filter: brightness(2); }
+}

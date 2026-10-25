@@ -1,0 +1,35 @@
+.lane {
+  --size: clamp(32px, 12%, 52px);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--size);
+  height: var(--size);
+  pointer-events: none;
+  /* Hidden until the script has picked its random starting point, so it never jumps. */
+  opacity: 0;
+  transition: opacity 300ms ease;
+}
+.lane[data-ready] { opacity: 1; }
+.star { display: block; width: 100%; height: 100%; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .lane {
+    animation:
+      bounce-x 7s linear infinite alternate,
+      bounce-y 5s linear infinite alternate;
+    animation-delay: var(--ox, 0s), var(--oy, 0s);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lane { top: 6%; left: 6%; }
+}
+
+@keyframes bounce-x {
+  from { left: 0; }
+  to { left: calc(100% - var(--size)); }
+}
+@keyframes bounce-y {
+  from { top: 0; }
+  to { top: calc(100% - var(--size)); }
+}

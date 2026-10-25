@@ -1,0 +1,23 @@
+.page {
+  min-height: 100svh;
+  padding-block: clamp(3rem, 7vw, 5rem) var(--section);
+}
+.title {
+  font-size: var(--step-head);
+  line-height: 1.07;
+  letter-spacing: -0.01em;
+  margin: 8px 0 clamp(2rem, 4vw, 3rem);
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 48px 28px;
+}
+.empty { color: var(--muted); font-size: var(--step-lead); }
+
+@media (max-width: 1067px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 734px) {
+  .grid { grid-template-columns: 1fr; }
+}

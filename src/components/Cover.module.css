@@ -1,0 +1,16 @@
+.image { object-fit: cover; }
+
+.blank {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: end;
+  padding: 8%;
+  background: #1d1d1f;
+  color: #fff;
+}
+.blankLabel {
+  font-weight: 600;
+  font-size: clamp(1.125rem, 0.9rem + 0.8vw, 1.5rem);
+  letter-spacing: -0.01em;
+}

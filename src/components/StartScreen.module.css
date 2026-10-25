@@ -1,0 +1,86 @@
+/* The start screen fills the viewport; the whole of it is the link in. */
+.start {
+  position: relative;
+  user-select: none;
+  -webkit-user-select: none;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+/* The link and the heading ignore the pointer; only the painted pixels of the name take it, so
+   hover and click happen only when the pointer is on a letter. */
+.enter {
+  pointer-events: none;
+  color: inherit;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.enter:focus-visible { outline: none; }
+.enter:focus-visible .mark { outline: 2px solid var(--accent); outline-offset: 12px; }
+.enter .mark,
+.enter .art { pointer-events: none; }
+.enter .art { overflow: visible; }
+/* Each pixel of the name also takes the pointer a little way around it (an invisible stroke), so
+   the letters are easy to hit without the whole screen being the way in. */
+.enter .art rect {
+  pointer-events: visible;
+  stroke: transparent;
+  stroke-width: 3;
+  cursor: pointer;
+}
+
+.mark {
+  position: relative;
+  width: clamp(140px, 17vw, 230px);
+  margin: 0;
+  line-height: 0;
+}
+/* The 8-bit wordmark: square pixels, scaled without smoothing. */
+.art { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+
+/* Faint scanlines over the whole screen. */
+.scanlines {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(to bottom, transparent 0 2px, rgba(0, 0, 0, 0.035) 2px 3px);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mark { animation: enter 800ms var(--ease-expo) both; }
+}
+.mark { transition: scale 400ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) {
+  .mark:hover { scale: 1.08; }
+}
+.start:active .mark { scale: 1.02; }
+
+@keyframes enter {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* After the letters have dissolved, keep them hidden until the next page is in. */
+.start[data-gone] .mark { visibility: hidden; }
+
+/* The name with the Instagram and email icons under it. */
+.group { display: grid; justify-items: center; gap: 28px; position: relative; }
+.icons { display: flex; gap: 20px; list-style: none; padding: 0; margin: 0; }
+.icon {
+  display: block;
+  padding: 8px;
+  transition: scale 250ms var(--ease-out);
+}
+.icon svg { display: block; width: 28px; height: 28px; }
+@media (hover: hover) and (pointer: fine) {
+  .icon:hover { scale: 1.15; }
+}
+.icon:active { scale: 0.92; }
+.icon:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* After the name has dissolved, the icons stay hidden with it. */
+.start[data-gone] .icons { visibility: hidden; }
+@media (prefers-reduced-motion: no-preference) {
+  .icons { animation: enter 800ms var(--ease-expo) 120ms both; }
+}

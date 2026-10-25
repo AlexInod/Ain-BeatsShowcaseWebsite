@@ -1,0 +1,22 @@
+.page {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: var(--margin);
+}
+.inner {
+  width: 100%;
+  display: grid;
+  justify-items: center;
+  gap: clamp(2rem, 5vw, 3.5rem);
+}
+.home {
+  display: block;
+  padding: 8px;
+  transition: scale 300ms var(--ease-out);
+}
+.mark { display: block; width: 64px; height: auto; }
+@media (hover: hover) and (pointer: fine) {
+  .home:hover { scale: 1.1; }
+}
+.home:active { scale: 0.96; }

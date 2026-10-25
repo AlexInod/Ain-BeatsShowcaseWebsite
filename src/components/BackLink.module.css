@@ -1,0 +1,11 @@
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  color: var(--accent-text);
+  text-decoration: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .back:hover { text-decoration: underline; }
+}

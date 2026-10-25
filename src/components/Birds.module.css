@@ -1,0 +1,22 @@
+.sky {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* A flock crosses from just off the left edge to just off the right, drifting a little up or down. */
+.flock {
+  position: absolute;
+  left: 0;
+  animation: cross var(--seconds, 18s) linear forwards;
+}
+@keyframes cross {
+  from { transform: translate(-80px, 0); }
+  to { transform: translate(calc(100vw + 260px), var(--drift, 0px)); }
+}
+
+.bird {
+  position: absolute;
+  display: block;
+}

@@ -1,0 +1,103 @@
+.card {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.frame {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #1d1d1f;
+  isolation: isolate;
+  transition: transform 320ms var(--ease-out);
+}
+.picture { position: absolute; inset: 0; transition: filter 200ms ease; }
+
+/* A copy of the face, hue-shifted and screened over it; on hover it slides a few pixels out of register. */
+.ghost {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  mix-blend-mode: screen;
+  filter: hue-rotate(160deg) saturate(3);
+  pointer-events: none;
+  transition: opacity 200ms ease, transform 260ms var(--ease-out);
+}
+
+/* ---------- VHS layers, hidden at rest ---------- */
+.scanlines {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(to bottom, transparent 0 2px, rgba(0, 0, 0, 0.28) 2px 3px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 200ms ease;
+}
+
+/* ---------- the open band ---------- */
+.band {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 48px;
+  margin-top: -24px;
+  display: flex;
+  align-items: stretch;
+  z-index: 2;
+}
+.tab {
+  flex: none;
+  width: 40px;
+  display: grid;
+  place-items: center;
+  background: var(--accent);
+  color: #fff;
+  transition: width 320ms var(--ease-out);
+}
+.bandText {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  background: rgba(110, 110, 115, 0.94);
+  color: #fff;
+  font-size: var(--step-small);
+}
+
+.title { margin-top: 14px; font-weight: 600; font-size: 1.1875rem; }
+.meta { color: var(--muted); font-size: var(--step-small); }
+
+/* ---------- hover: the tape ---------- */
+@media (hover: hover) and (pointer: fine) {
+  .card:hover .frame { transform: scale(1.015); }
+  .card:hover .tab { width: 56px; }
+  .card:hover .scanlines { opacity: 1; }
+  .card:hover .ghost { opacity: 0.55; transform: translateX(5px); }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .card:hover .picture { filter: contrast(1.08) saturate(1.2); }
+}
+.card:active .frame { transform: scale(0.985); }
+.card:focus-visible { outline: none; }
+.card:focus-visible .frame { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+
+/* A plain dark face for cards without a picture: the label set large at the bottom left. */
+.blank {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: end;
+  padding: 8%;
+  background: #1d1d1f;
+  color: #fff;
+}
+.blankLabel {
+  font-weight: 600;
+  font-size: clamp(2rem, 1.4rem + 2vw, 3rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
