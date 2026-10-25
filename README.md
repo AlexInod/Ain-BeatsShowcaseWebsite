@@ -1,6 +1,6 @@
 # Ain
 
-Beats and loops by Ain: melodic rage beats and melody loops. Next.js 16, TypeScript, plain CSS.
+Beats and loops by Ain.Next.js 16, TypeScript, plain CSS.
 
 ## Run it
 
